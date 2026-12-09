@@ -8,6 +8,7 @@ namespace Script
         [SerializeField]private bool _isInteractible;
         
         private SpriteRenderer _spriteRenderer;
+        public SpriteRenderer SpriteRenderer => _spriteRenderer;
         
 
         void Awake()
