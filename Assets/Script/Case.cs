@@ -3,17 +3,17 @@
 namespace Script
 {
     public class Case : MonoBehaviour{
-        [SerializeField]private StateCase _etat;
+        [SerializeField]private StateCase _currentState;
         [SerializeField]private bool _isOccuped;
         [SerializeField]private bool _isInteractible;
+        [SerializeField]private Player _playerOwner;
         
         private SpriteRenderer _spriteRenderer;
         
 
         void Awake()
         {
-            _etat = new StateCase("neutre");
-            
+            _currentState = new StateCase("neutre");
             _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
@@ -27,6 +27,41 @@ namespace Script
             {
                 _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
             }
+
+            if (_currentState.Name == "hack")
+            {
+                _spriteRenderer.color = _playerOwner.PlayerColor;
+            }
+        }
+
+        /// <summary>
+        /// Hacker ou voler la case actuelle
+        /// </summary>
+        public void TryHackCase(Player _player)
+        {
+            if (!_isOccuped)
+            {
+                _playerOwner = _player;
+                _currentState = new StateCase("hack");
+            }
+        }
+        
+        /// <summary>
+        /// Valide la case actuelle
+        /// </summary>
+        public void ValideCase()
+        {
+            _playerOwner.Score += 1;
+            _currentState = new StateCase("validé");
+            //attend fin animation
+            _currentState = new StateCase("neutre");
+        }
+
+        // logic à voir
+        public void OnInteract()
+        {
+            // recup le gameobject à interagir
+            // déclenche le QTE
         }
     }
 }

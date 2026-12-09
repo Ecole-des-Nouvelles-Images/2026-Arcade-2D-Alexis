@@ -2,10 +2,11 @@
 {
     public class StateCase
     {
-        private string name;
+        private string _name;
+        public string Name => _name;
         public StateCase(string name)
         {
-            this.name = name;
+            _name = name;
         }
     }
 }

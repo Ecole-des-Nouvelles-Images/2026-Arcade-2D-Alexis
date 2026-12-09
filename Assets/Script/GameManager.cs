@@ -34,9 +34,8 @@ public class GameManager : MonoBehaviour
     private void GameStart() {
         _grid = new GameObject[_cellWidth, _cellHeight];
         GenerateGrid(_cellWidth, _cellHeight);
-        
-        Debug.Log(_grid.Length);
     }
+    
     /// <summary>
     /// Génère une grille selon le nombre indiqué en paramètre width, height
     /// </summary>
