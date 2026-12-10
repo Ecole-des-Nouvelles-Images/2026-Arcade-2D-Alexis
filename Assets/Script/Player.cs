@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Script;
 using UnityEngine;
@@ -10,6 +11,12 @@ public class Player :  MonoBehaviour
     private int _score;
     private Vector2 _targetPosition;
     private List<Case> _hackedCases;
+    [SerializeField]private float _playerSpeed;
+    public float PlayerSpeed
+    {
+        get => _playerSpeed;
+        set => _playerSpeed = value;
+    }
     
     public Color PlayerColor => _playerColor;
 
@@ -20,5 +27,11 @@ public class Player :  MonoBehaviour
         {
             _score = value;
         }
+    }
+
+    private void Awake()
+    {
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.color = _playerColor;
     }
 }
