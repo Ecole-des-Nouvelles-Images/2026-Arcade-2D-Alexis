@@ -87,8 +87,7 @@ public class PlayerController : MonoBehaviour
          _targetCase = GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
          if (!IsInsideGrid(nextCell)) return;  // Empeche la sortie du player de la grille  
          if (_targetCase.IsOccuped) return;
-         
-         Debug.Log(_targetPosition);
+
          _nextStepTime = _wait;
 
          _gridPosition = nextCell;

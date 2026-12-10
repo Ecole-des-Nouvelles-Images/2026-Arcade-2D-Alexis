@@ -9,12 +9,11 @@ namespace Script
         [SerializeField]private Player _playerOwner;
         
         private SpriteRenderer _spriteRenderer;
+        private Player _playerOwned;
+        
         public SpriteRenderer SpriteRenderer => _spriteRenderer;
-
-        public bool IsOccuped
-        {
-            get => _isOccuped;
-            set => _isOccuped = value;
+        public bool IsOccuped {
+            get => _isOccuped; set => _isOccuped = value;
         }
 
 
@@ -44,12 +43,16 @@ namespace Script
         /// <summary>
         /// Hacker ou voler la case actuelle
         /// </summary>
-        public void TryHackCase(Player _player)
+        public void TryHackCase(Player player)
         {
             if (!_isOccuped)
             {
-                _playerOwner = _player;
-                _currentState = new StateCase("hack");
+                if (!player.HackedCases.Contains(this))
+                {
+                    _playerOwner = player;
+                    player.HackedCases.Add(this);
+                    _currentState = new StateCase("hack");
+                }
             }
         }
         

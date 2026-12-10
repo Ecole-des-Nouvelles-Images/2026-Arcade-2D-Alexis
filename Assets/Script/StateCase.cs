@@ -1,4 +1,6 @@
-﻿namespace Script
+﻿using Unity.VisualScripting;
+
+namespace Script
 {
     public class StateCase
     {
