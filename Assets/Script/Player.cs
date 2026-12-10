@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using Script;
 using UnityEngine;
 
-public class Player
+public class Player :  MonoBehaviour
 {
-    private Color _playerColor;
+    [SerializeField] Color _playerColor;
     private bool _isReady;
     private bool _isStun;
     private int _score;

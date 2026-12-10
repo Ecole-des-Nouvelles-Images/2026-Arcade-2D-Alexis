@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
       private Vector2Int _gridPosition;
       private Vector2 _targetPosition;
       private bool _isMoving;
+      private Case _targetCase;
    
       public Vector2Int GridPosition => _gridPosition;
    
@@ -27,6 +28,12 @@ public class PlayerController : MonoBehaviour
       {
          transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _speed * Time.deltaTime);
          _isMoving = (Vector2)transform.position != _targetPosition;
+
+         Vector2 positionVector2 = transform.position;
+         if (positionVector2 == _targetPosition)
+         {
+            _targetCase.TryHackCase(_player);
+         }
       }
    
       private void OnMove(InputValue value)
@@ -41,7 +48,11 @@ public class PlayerController : MonoBehaviour
             : new Vector2Int(0, (int)Mathf.Sign(input.y));
    
          Vector2Int nextCell = _gridPosition + direction;
+         _targetCase = GameManager.Grid[nextCell.x, nextCell.y].gameObject.GetComponent<Case>();
+         
+         // Vérification avant déplacement
          if (!IsInsideGrid(nextCell)) return;
+         if (_targetCase.IsOccuped) return;
    
          _gridPosition = nextCell;
          _targetPosition = GetCellPosition(_gridPosition);

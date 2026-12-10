@@ -10,7 +10,13 @@ namespace Script
         
         private SpriteRenderer _spriteRenderer;
         public SpriteRenderer SpriteRenderer => _spriteRenderer;
-        
+
+        public bool IsOccuped
+        {
+            get => _isOccuped;
+            set => _isOccuped = value;
+        }
+
 
         void Awake()
         {
