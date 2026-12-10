@@ -10,7 +10,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int _cellWidth;
     [SerializeField] private int _cellHeight;
 
-    private GameObject[,] _grid;
+    private static GameObject[,] _grid;
+    public static GameObject[,] Grid => _grid;
     
     private void Awake() {
         if (Instance != null && Instance != this)
@@ -26,6 +27,8 @@ public class GameManager : MonoBehaviour
     public void Start()
     {
         GameStart();
+        //Grid[5, 5].transform.position = new Vector3(10, 10, 0);
+        
     }
 
     /// <summary>

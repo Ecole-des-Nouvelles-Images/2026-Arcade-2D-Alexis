@@ -9,6 +9,7 @@ namespace Script
         [SerializeField]private Player _playerOwner;
         
         private SpriteRenderer _spriteRenderer;
+        public SpriteRenderer SpriteRenderer => _spriteRenderer;
         
 
         void Awake()
