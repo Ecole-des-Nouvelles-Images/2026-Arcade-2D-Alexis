@@ -47,7 +47,7 @@ namespace Script
         {
             if (!_isOccuped)
             {
-                if (!player.HackedCases.Contains(this))
+                if (!player.HackedCases.Contains(this) && player != _playerOwned)
                 {
                     _playerOwner = player;
                     player.HackedCases.Add(this);

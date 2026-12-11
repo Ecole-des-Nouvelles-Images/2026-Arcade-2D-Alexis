@@ -363,11 +363,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2757471157609793165, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1984919751247441280, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1731124113}
   m_SourcePrefab: {fileID: 100100000, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+--- !u!1 &1731124107 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1984919751247441280, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+  m_PrefabInstance: {fileID: 704642609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1731124113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731124107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fc88846cf4d4cfc833f962ed1f15012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputController
+  Move: {x: 0, y: 0}
+  HeldDirection: {x: 0, y: 0}
+  IsMoving: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
