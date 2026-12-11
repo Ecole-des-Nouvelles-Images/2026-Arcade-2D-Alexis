@@ -6,6 +6,7 @@ using UnityEngine;
 public class Player :  MonoBehaviour
 {
     [SerializeField] Color _playerColor;
+    [SerializeField] int _caseNumber;
     private bool _isReady;
     private bool _isStun;
     private int _score;
@@ -32,5 +33,6 @@ public class Player :  MonoBehaviour
     private void Update()
     {
         Debug.Log("Nombre de case obtenu : "+HackedCases.Count);
+        _caseNumber = HackedCases.Count;
     }
 }

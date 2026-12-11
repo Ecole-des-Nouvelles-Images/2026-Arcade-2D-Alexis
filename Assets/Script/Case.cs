@@ -7,6 +7,7 @@ namespace Script
         [SerializeField]private bool _isOccuped;
         [SerializeField]private bool _isInteractible;
         [SerializeField]private Player _playerOwner;
+        [SerializeField]private Player _previusPlayerOwner;
         
         private SpriteRenderer _spriteRenderer;
         private Player _playerOwned;
@@ -51,7 +52,9 @@ namespace Script
                 {
                     _playerOwner = player;
                     player.HackedCases.Add(this);
+                    if (_previusPlayerOwner != _playerOwned) _previusPlayerOwner.HackedCases.Remove(this);
                     _currentState = new StateCase("hack");
+                    _previusPlayerOwner = player;
                 }
             }
         }
