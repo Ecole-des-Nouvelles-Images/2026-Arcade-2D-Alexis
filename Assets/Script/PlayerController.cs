@@ -1,9 +1,6 @@
-using System;
-using System.Diagnostics;
 using Script;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using Debug = UnityEngine.Debug;
+
 
 public class PlayerController : MonoBehaviour
 {
@@ -29,7 +26,6 @@ public class PlayerController : MonoBehaviour
       {
          _player = GetComponent<Player>();
          _inputController = GetComponent<InputController>();
-         
       }
 
       private void Start()
@@ -63,6 +59,10 @@ public class PlayerController : MonoBehaviour
          Vector2 positionVector2 = transform.position;
          if (positionVector2 == _targetPosition)
          {
+            if (_currentCase == null)
+            {
+               EnterCase();
+            }
             if (_inputController.Move == Vector2.zero && !_isMoving)
             {
                _heldDirection = Vector2Int.zero;
@@ -83,14 +83,31 @@ public class PlayerController : MonoBehaviour
       private void TryMove(Vector2Int direction)
       {
          Vector2Int nextCell = _gridPosition + direction; 
-         _targetCase = GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
-         if (!IsInsideGrid(nextCell)) return;  // Empeche la sortie du player de la grille  
+         if (!IsInsideGrid(nextCell)) return; // Empeche la sortie du player de la grille 
+         
+         _targetCase = GetCase(nextCell);
          if (_targetCase.IsOccuped) return;
 
          _nextStepTime = _wait;
 
+         ExitCase();
+
          _gridPosition = nextCell;
          _targetPosition = GetCellPosition(_gridPosition); // player garde en mémoire si la case est valide 
+      }
+
+      private void EnterCase()
+      {
+         _currentCase = GetCase(_gridPosition); // garde la mémoire de la case actuelle 
+         _currentCase.TryHackCase(_player); // Hack case
+         _currentCase.IsOccuped = true; // case occupé
+      }
+
+      private void ExitCase()
+      {
+         if (_currentCase ==null) return;
+         _currentCase.IsOccuped = false;
+         _currentCase = null;
       }
    
       private bool IsInsideGrid(Vector2Int cell)
@@ -102,6 +119,12 @@ public class PlayerController : MonoBehaviour
       {
          return GameManager.Grid[cell.x, cell.y].transform.position;
       }
+
+      private Case GetCase(Vector2Int cell)
+      {
+         return GameManager.Grid[cell.x, cell.y].gameObject.GetComponent<Case>();
+      }
+      
 }
 
 
