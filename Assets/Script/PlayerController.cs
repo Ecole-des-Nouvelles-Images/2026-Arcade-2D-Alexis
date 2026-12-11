@@ -6,26 +6,26 @@ public class PlayerController : MonoBehaviour
 {
    public enum State
    {
-      Static,
-      Moving
+      Idle,
+      Moving,
+      Hacking
    }
    
    private Player _player;
    private Vector2Int _gridPosition;
    private Vector2 _targetPosition;
-   private bool _isMoving;
    private Case _targetCase;
    private Case _currentCase;
    [SerializeField] private bool _isSpeed;
    [SerializeField]private float _wait;
    
-   private Vector2Int _heldDirection;
    private float _nextStepTime;
    private InputController _inputController;
-   private State _currentState = State.Static;
+   private State _currentState = State.Idle;
 
    public Vector2Int GridPosition => _gridPosition;
-
+   public Case CurrentCase => GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
+   
    private int GridWidth => GameManager.Grid.GetLength(0);
    private int GridHeight => GameManager.Grid.GetLength(1);
 
@@ -43,10 +43,22 @@ public class PlayerController : MonoBehaviour
    }
 
    private void Update()
-   {     
-      if (_inputController.MovingBuffer.Value && _inputController.HeldDirection != Vector2Int.zero)
+   {
+      _nextStepTime -= Time.deltaTime;
+      // State
+      switch (_currentState)
       {
-         _heldDirection = _inputController.HeldDirection;
+         case State.Idle:
+            IdleState();
+            break;
+         case State.Moving:
+            MovingState();
+            break;
+         case State.Hacking:
+            HackingState();
+            break;
+         default:
+            throw new ArgumentOutOfRangeException();
       }
       
       if (_isSpeed)
@@ -59,7 +71,63 @@ public class PlayerController : MonoBehaviour
          _player.PlayerSpeed = 3;
          _wait = 0.5f;
       }
-      _nextStepTime -= Time.deltaTime;
+
+      // Si le trigger de mouvement est différent de zero donc en utilisation je passe en moving
+      if (_currentState == State.Idle && _inputController.MoveTrigger.Value != Vector2Int.zero)
+      {
+         _currentState = State.Moving;
+      }
+      // Si ma position est la même que la position ciblé j'ai fini mon mouvement
+      if (_currentState == State.Moving && (Vector2) transform.position == _targetPosition)
+      {
+         _currentState = State.Hacking;
+      }
+      // Si je suis sur une case qui est déja hacké je repasse en Idle
+      if (_currentState == State.Hacking)
+      {
+         if (_nextStepTime <= 0.0f)
+         {
+            _currentState = State.Idle;
+         }
+      }
+      
+      //Debug.Log(_currentState);
+   }
+
+   private void IdleState()
+   {
+      Vector2Int nextCell = _gridPosition + _inputController.MoveTrigger.Value;
+      Debug.Log(nextCell);
+      if (!IsInsideGrid(nextCell)) _targetPosition = _gridPosition;
+      else
+      {
+         if (nextCell != Vector2Int.zero)
+         {
+            _gridPosition = nextCell;
+            _targetPosition = GetCellPosition(_gridPosition);
+            _nextStepTime = _wait;
+         }
+      }
+   }
+
+   private void MovingState()
+   {
+      transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.deltaTime);
+      _inputController.MoveTrigger.Stop();
+   }
+
+   private void HackingState()
+   {
+      
+   }
+   
+   /*private void Update()
+   {     
+      if (_inputController.MovingBuffer.Value && _inputController.HeldDirection != Vector2Int.zero)
+      {
+         _heldDirection = _inputController.HeldDirection;
+      }
+   
       
       transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.deltaTime); // Déplacement 
       
@@ -99,8 +167,8 @@ public class PlayerController : MonoBehaviour
 
       _gridPosition = nextCell;
       _targetPosition = GetCellPosition(_gridPosition); // player garde en mémoire si la case est valide 
-   }
-
+   }*/
+   
    private bool IsInsideGrid(Vector2Int cell)
    {
       return cell.x >= 0 && cell.x < GridWidth && cell.y >= 0 && cell.y < GridHeight;

@@ -5,7 +5,7 @@ using UnityEngine;
 public struct Trigger
 {
     [SerializeField] private float _endTime;
-    private const float Duration = 0.2f;
+    private const float Duration = 0.5f;
 
     public bool Value => Time.time < _endTime;
     
@@ -23,7 +23,7 @@ public struct Trigger
 public struct Trigger<T>
 {
     [SerializeField] private float _endTime;
-    private const float Duration = 0.2f;
+    private const float Duration = 0.5f;
 
     private T _value;
     public T Value => Time.time < _endTime ? _value : default;
@@ -35,6 +35,7 @@ public struct Trigger<T>
     }
 
     public void Stop() {
+        _value = default;
         _endTime = Time.time;
     }
 }
