@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
       
       private Vector2Int _heldDirection;
       private float _nextStepTime;
+      private InputController _inputController;
    
       public Vector2Int GridPosition => _gridPosition;
    
@@ -27,6 +28,8 @@ public class PlayerController : MonoBehaviour
       private void Awake()
       {
          _player = GetComponent<Player>();
+         _inputController = GetComponent<InputController>();
+         
       }
 
       private void Start()
@@ -37,6 +40,11 @@ public class PlayerController : MonoBehaviour
 
       private void Update()
       {
+         if (_inputController.IsMoving)
+         {
+            _heldDirection = _inputController.HeldDirection;
+         }
+         
          if (_isSpeed)
          {
             _player.PlayerSpeed = 5;
@@ -55,6 +63,11 @@ public class PlayerController : MonoBehaviour
          Vector2 positionVector2 = transform.position;
          if (positionVector2 == _targetPosition)
          {
+            if (_inputController.Move == Vector2.zero && !_isMoving)
+            {
+               _heldDirection = Vector2Int.zero;
+               return;
+            }
             _currentCase = GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
             _currentCase.TryHackCase(_player);
             if (!_isMoving && _heldDirection != Vector2Int.zero)
@@ -65,20 +78,6 @@ public class PlayerController : MonoBehaviour
                }
             }
          }
-      }
-   
-      private void OnMove(InputValue value)
-      {
-         Vector2 input = value.Get<Vector2>();
-         if (input == Vector2.zero)
-         {
-            _heldDirection = Vector2Int.zero;
-            return;
-         }
-
-         _heldDirection = Mathf.Abs(input.x) >= Mathf.Abs(input.y)
-            ? new Vector2Int((int)Mathf.Sign(input.x), 0)
-            : new Vector2Int(0, (int)Mathf.Sign(input.y));
       }
       
       private void TryMove(Vector2Int direction)

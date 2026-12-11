@@ -11,12 +11,6 @@ public class InputController : MonoBehaviour {
     public void OnMove(InputValue value) {
         Move = value.Get<Vector2>();
         IsMoving = Move != Vector2.zero;
-        
-        if (Move == Vector2.zero)
-        {
-            HeldDirection = Vector2Int.zero;
-            return;
-        }
 
         HeldDirection = Mathf.Abs(Move.x) >= Mathf.Abs(Move.y)
             ? new Vector2Int((int)Mathf.Sign(Move.x), 0)
