@@ -22,11 +22,13 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        
+        GameStart();
     }
 
     public void Start()
     {
-        GameStart();
+        //GameStart();
         //Grid[5, 5].transform.position = new Vector3(10, 10, 0);
         
     }
