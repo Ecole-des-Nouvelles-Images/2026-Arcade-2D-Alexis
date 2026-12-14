@@ -135,54 +135,6 @@ public class PlayerController : MonoBehaviour
       _currentCase.TryHackCase(_player);
    }
    
-   /*private void Update()
-   {     
-      if (_inputController.MovingBuffer.Value && _inputController.HeldDirection != Vector2Int.zero)
-      {
-         _heldDirection = _inputController.HeldDirection;
-      }
-   
-      
-      transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.deltaTime); // Déplacement 
-      
-      _isMoving = (Vector2)transform.position != _targetPosition;
-      Vector2 positionVector2 = transform.position;
-      if (positionVector2 == _targetPosition)
-      {
-         if (_inputController.Move == Vector2.zero && _heldDirection == Vector2Int.zero)
-         {
-            return;
-         }
-         _currentCase = GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
-         _currentCase.TryHackCase(_player);
-         if (!_isMoving && _heldDirection != Vector2Int.zero)
-         {
-            if (_nextStepTime <= 0.0f)
-            {
-               TryMove(_heldDirection);
-               if (_inputController.Move == Vector2.zero)
-               {
-                  _heldDirection = Vector2Int.zero;
-               }
-            }
-         }
-      }
-   }
-   
-   private void TryMove(Vector2Int direction)
-   {
-      Vector2Int nextCell = _gridPosition + direction; 
-      _targetCase = GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Case>();
-      if (!IsInsideGrid(nextCell)) return;  // Empeche la sortie du player de la grille  
-      if (_targetCase.IsOccuped) return;
-
-      _nextStepTime = _wait;
-      _inputController.MovingBuffer.Stop();
-
-      _gridPosition = nextCell;
-      _targetPosition = GetCellPosition(_gridPosition); // player garde en mémoire si la case est valide 
-   }*/
-   
    private bool IsInsideGrid(Vector2Int cell)
    {
       return cell.x >= 0 && cell.x < GridWidth && cell.y >= 0 && cell.y < GridHeight;

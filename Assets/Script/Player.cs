@@ -43,7 +43,7 @@ public class Player :  MonoBehaviour
     /// </summary>
     /// <param name="score">Nombre à ajouter au score</param>
     public void IncreasePlayerScore(int score){
-        _score =+score;
+        _score =+ score;
     }
     /// <summary>
     /// Baisse le score du joueur
