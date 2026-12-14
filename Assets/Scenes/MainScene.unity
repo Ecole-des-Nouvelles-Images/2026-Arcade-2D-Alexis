@@ -376,6 +376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _casePrefab: {fileID: 1955164025362985198, guid: 6473d4afda9f94f4e9d04681d7b935e8, type: 3}
   _interractPrefab: {fileID: 1228449155353470061, guid: d83db913213e01f47a92f41e2b5c3247, type: 3}
+  _playerGrid: {fileID: 1234051971}
   _cellWidth: 11
   _cellHeight: 7
 --- !u!4 &441230261
@@ -477,7 +478,7 @@ GameObject:
   - component: {fileID: 1234051972}
   m_Layer: 0
   m_Name: PlayerGrid
-  m_TagString: Untagged
+  m_TagString: playerGrid
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
