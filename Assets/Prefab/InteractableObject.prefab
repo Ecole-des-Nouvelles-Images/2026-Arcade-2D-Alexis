@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 015391a4c7f04a308be5f29f73e5c964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script.InteractableObject
+  QTE: 
+  _QTENumber: 2
 --- !u!212 &8990139473069337279
 SpriteRenderer:
   serializedVersion: 2

@@ -15,9 +15,8 @@ public class PlayerController : MonoBehaviour
    private Player _player;
    private Vector2Int _gridPosition;
    private Vector2 _targetPosition;
-   private Cell _targetCase;
-   private Cell _previusCell;
-   private Cell _currentCase;
+   private Cell _targetCell;
+   private Cell _currentCell;
    [SerializeField] private bool _isSpeed;
    [SerializeField] private float _wait;
    
@@ -26,7 +25,7 @@ public class PlayerController : MonoBehaviour
    private State _currentState = State.Hacking;
 
    public Vector2Int GridPosition => _gridPosition;
-   public Cell CurrentCase => GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Cell>();
+   public Cell CurrentCell => GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Cell>();
 
    // Direction maintenue en priorite, sinon le buffer du dernier input.
    private Vector2Int MoveDirection =>
@@ -50,12 +49,14 @@ public class PlayerController : MonoBehaviour
       _targetPosition.y = _player.SpawnY;
       _gridPosition = new Vector2Int(_player.SpawnX, _player.SpawnY);
       transform.position = _targetPosition;
-      _targetCase = GetCellObj(_gridPosition);
+      _targetCell = GetCellObj(_gridPosition);
+      _currentCell = _targetCell;
+      _currentCell.IsOccuped = true;
    }
 
    private void FixedUpdate()
    {
-      _nextStepTime -= Time.deltaTime;
+      _nextStepTime -= Time.fixedDeltaTime;
 
       if (_isSpeed)
       {
@@ -68,8 +69,6 @@ public class PlayerController : MonoBehaviour
          _wait = 0.5f;
       }
 
-      // 
-      
       switch (_currentState)
       {
          case State.Idle:
@@ -86,18 +85,6 @@ public class PlayerController : MonoBehaviour
          default:
             throw new ArgumentOutOfRangeException();
       }
-      
-      // Si ma position est la même que la position ciblé j'ai fini mon mouvement
-      if (_currentState == State.Moving && (Vector2) transform.position == _targetPosition)
-      {
-         _currentState = State.Hacking;
-      }
-      // Si je suis sur une case qui est déja hacké je repasse en Idle
-      if (_currentState == State.Hacking && _nextStepTime <= 0.0f)
-      {
-         _currentState = State.Idle;
-      }
-      Debug.Log(_currentState);
    }
 
    /// <summary>
@@ -109,19 +96,25 @@ public class PlayerController : MonoBehaviour
       if (_nextStepTime > 0.0f) return;
 
       // Calcul de la futur position
-      _previusCell = _currentCase;
       Vector2Int direction = MoveDirection;
       if (direction == Vector2Int.zero) return;
       Vector2Int nextCell = _gridPosition + direction;
 
       // Verification du statu de la case target
       if (!IsInsideGrid(nextCell)) return;
-      _targetCase = GetCellObj(nextCell);
-      if (_targetCase.IsOccuped)return;
+      Cell nextCase = GetCellObj(nextCell);
+      if (nextCase.IsOccuped) return;
+
+      // On prend la case actuel du joueur(avant sont déplacement)
+      // et on l'attribu a previousCase
+      Cell previousCase = GetCellObj(_gridPosition);
+      previousCase.IsOccuped = false;
+      nextCase.IsOccuped = true;
 
       // On change la position du joueur et on passe en state moving
-      _previusCell.IsOccuped = false;
-      _targetCase.IsOccuped = true;
+      // on attribu currentCell et targetCell par nextcase
+      _targetCell = nextCase;
+      _currentCell = nextCase;
       _gridPosition = nextCell;
       _targetPosition = GetCellPosition(_gridPosition);
       _nextStepTime = _wait;
@@ -136,7 +129,12 @@ public class PlayerController : MonoBehaviour
    /// </summary>
    private void MovingState()
    {
-      transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.deltaTime);
+      transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.fixedDeltaTime);
+      
+      if ((Vector2) transform.position == _targetPosition)
+      {
+         _currentState = State.Hacking;
+      }
    }
 
    /// <summary>
@@ -144,8 +142,11 @@ public class PlayerController : MonoBehaviour
    /// </summary>
    private void HackingState()
    {
-      _currentCase = _targetCase;
-      _currentCase.TryHackCase(_player);
+      _currentCell.TryHackCase(_player);
+      if (_nextStepTime <= 0.0f)
+      {
+         _currentState = State.Idle;
+      }
    }
    
    private bool IsInsideGrid(Vector2Int cell)
@@ -185,20 +186,22 @@ public class PlayerController : MonoBehaviour
    
    // Convertion des input de la manette/clavier en interaction 1/2/3/4
    // Créer une interaction avec la case si il est interagissable
+   private bool CanInteract => (Vector2)transform.position == _targetPosition;
+
    public void OnInteractOne()
    {
-      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction1));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction1));
    }
    public void OnInteractTwo()
    {
-      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction2));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction2));
    }
    public void OnInteractThree()
    {
-      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction3));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction3));
    }
    public void OnInteractFour()
    {
-      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction4));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction4));
    }
 }

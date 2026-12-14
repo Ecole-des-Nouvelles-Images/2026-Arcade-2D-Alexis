@@ -33,8 +33,7 @@ namespace Script
         {
             for (int i = 0; i < _QTENumber; i++)
             {
-                int choice = Random.Range(1, QTE.Count);
-
+                int choice = Random.Range(1, 4);
                 switch (choice)
                 {
                     case 1:
@@ -51,9 +50,6 @@ namespace Script
                         break;
                 }
             }
-            // QTE.Add(InputInteraction.interaction1);
-            // QTE.Add(InputInteraction.interaction3);
-            // QTE.Add(InputInteraction.interaction2);
         }
 
         void Update()
