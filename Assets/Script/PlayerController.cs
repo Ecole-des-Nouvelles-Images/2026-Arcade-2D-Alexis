@@ -1,5 +1,6 @@
 using System;
 using Script;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -8,9 +9,9 @@ public class PlayerController : MonoBehaviour
    {
       Idle,
       Moving,
-      Hacking
+      Hacking, 
+      OnQTE
    }
-   
    private Player _player;
    private Vector2Int _gridPosition;
    private Vector2 _targetPosition;
@@ -18,7 +19,7 @@ public class PlayerController : MonoBehaviour
    private Cell _previusCell;
    private Cell _currentCase;
    [SerializeField] private bool _isSpeed;
-   [SerializeField]private float _wait;
+   [SerializeField] private float _wait;
    
    private float _nextStepTime;
    private InputController _inputController;
@@ -67,7 +68,8 @@ public class PlayerController : MonoBehaviour
          _wait = 0.5f;
       }
 
-      // State
+      // 
+      
       switch (_currentState)
       {
          case State.Idle:
@@ -78,6 +80,8 @@ public class PlayerController : MonoBehaviour
             break;
          case State.Hacking:
             HackingState();
+            break;
+         case State.OnQTE:
             break;
          default:
             throw new ArgumentOutOfRangeException();
@@ -96,6 +100,9 @@ public class PlayerController : MonoBehaviour
       Debug.Log(_currentState);
    }
 
+   /// <summary>
+   /// State du joueur en Idle (calcul du prochain mouvement)
+   /// </summary>
    private void IdleState()
    {
       // On attend la fin du temps de pause entre deux cases.
@@ -124,11 +131,17 @@ public class PlayerController : MonoBehaviour
       _inputController.MoveTrigger.Stop();
    }
 
+   /// <summary>
+   /// State du joueur en déplacement
+   /// </summary>
    private void MovingState()
    {
       transform.position = Vector2.MoveTowards(transform.position, _targetPosition, _player.PlayerSpeed * Time.deltaTime);
    }
 
+   /// <summary>
+   /// State du joueur en train de hacker une case
+   /// </summary>
    private void HackingState()
    {
       _currentCase = _targetCase;
@@ -148,5 +161,44 @@ public class PlayerController : MonoBehaviour
    private Vector2 GetCellPosition(Vector2Int cell)
    {
       return GameManager.Grid[cell.x, cell.y].transform.position;
+   }
+
+   /// <summary>
+   /// Switch le state du player selon le retour de l'interaction
+   /// </summary>
+   /// <param name="state">interaction retourné par InteractionObject</param>
+   public void SwitchInteractionState(InteractableObject.QTEState state)
+   {
+      switch (state)
+      {
+         case InteractableObject.QTEState.valided:
+            _currentState = State.Idle;
+            break;
+         case InteractableObject.QTEState.interacted:
+            _currentState = State.OnQTE;
+            break;
+         case InteractableObject.QTEState.wrong:
+            _currentState = State.Idle; // futur state "stun"
+            break;
+      }
+   }
+   
+   // Convertion des input de la manette/clavier en interaction 1/2/3/4
+   // Créer une interaction avec la case si il est interagissable
+   public void OnInteractOne()
+   {
+      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction1));
+   }
+   public void OnInteractTwo()
+   {
+      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction2));
+   }
+   public void OnInteractThree()
+   {
+      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction3));
+   }
+   public void OnInteractFour()
+   {
+      if (_currentCase.IsInteractable) SwitchInteractionState(_currentCase.DoInteract(InteractableObject.InputInteraction.interaction4));
    }
 }

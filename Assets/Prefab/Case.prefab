@@ -104,4 +104,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79dbc307ffc4a6f9e05489b3f83f7d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script.Case
+  _currentState: 0
   _isOccuped: 0
+  _isInteractible: 0
+  _playerOwner: {fileID: 0}
+  _previusPlayerOwner: {fileID: 0}
+  _interactableObject: {fileID: 0}
+  _cellPosition: {x: 0, y: 0}

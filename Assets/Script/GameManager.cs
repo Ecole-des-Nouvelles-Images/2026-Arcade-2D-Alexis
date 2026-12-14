@@ -4,15 +4,19 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance { get; private set; }
+    public static GameManager Instance;
     [SerializeField] private GameObject _casePrefab;
+    [SerializeField] private GameObject _interractPrefab;
+    [SerializeField] private GameObject _playerGrid;
+    public static GameObject _interactableObjectPrefab;
     [Header("Grid size")]
     [SerializeField] private int _cellWidth;
     [SerializeField] private int _cellHeight;
 
     private static GameObject[,] _grid;
     public static GameObject[,] Grid => _grid;
-    
+
+    public static GameObject InteractableObjectPrefab => _interactableObjectPrefab;
     private void Awake() {
         if (Instance != null && Instance != this)
         {
@@ -20,6 +24,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        _interactableObjectPrefab = _interractPrefab;
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
@@ -51,7 +56,9 @@ public class GameManager : MonoBehaviour
             for (int j = 0; j < height; j++)
             {
                 GameObject cell = Instantiate(_casePrefab, new Vector2(i, j), Quaternion.identity);
+                cell.GetComponent<Cell>().CellPosition = new Vector2Int(i, j);
                 _grid[i, j] = cell;
+                cell.transform.SetParent(_playerGrid.transform, true);
             }
             
         }

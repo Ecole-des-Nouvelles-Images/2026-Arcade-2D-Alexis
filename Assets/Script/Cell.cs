@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using NaughtyAttributes;
+using UnityEngine;
 
 namespace Script
 {
@@ -14,13 +15,26 @@ namespace Script
         [SerializeField]private bool _isInteractible;
         [SerializeField]private Player _playerOwner;
         [SerializeField]private Player _previusPlayerOwner;
+        [SerializeField]private GameObject _interactableObject;
+        [SerializeField]private Vector2 _cellPosition;
         
         private SpriteRenderer _spriteRenderer;
         private Player _playerOwned;
         
         public SpriteRenderer SpriteRenderer => _spriteRenderer;
+        public Vector2 CellPosition
+        {
+            get => _cellPosition;
+            set => _cellPosition = value;
+        }
+
         public bool IsOccuped {
             get => _isOccuped; set => _isOccuped = value;
+        }
+
+        public bool IsInteractable
+        {
+            get => _isInteractible;
         }
 
 
@@ -33,7 +47,7 @@ namespace Script
         {
             if (_isInteractible)
             {
-                _spriteRenderer.color = _isOccuped ? Color.green : Color.red;
+                _spriteRenderer.color = _isOccuped ? Color.green : Color.aquamarine;
             }
             else
             {
@@ -45,6 +59,11 @@ namespace Script
                 {
                     _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
                 }
+            }
+
+            if (_interactableObject == null)
+            {
+                _isInteractible = false;
             }
         }
 
@@ -73,12 +92,22 @@ namespace Script
             //attend fin animation
             _currentState = StateCell.neutre;
         }
-
-        // logic à voir
-        public void OnInteract()
+        
+        public InteractableObject.QTEState DoInteract(InteractableObject.InputInteraction interact)
         {
-            // recup le gameobject à interagir
-            // déclenche le QTE
+            return _interactableObject.GetComponent<InteractableObject>().TryInteractQTE(interact);
+        }
+
+        public InteractableObject GetInteractableObject()
+        {
+            return _interactableObject.GetComponent<InteractableObject>();
+        }
+        
+        [Button(enabledMode: EButtonEnableMode.Playmode)]
+        public void AddInteractableObject()
+        {
+            _interactableObject = Instantiate(GameManager.InteractableObjectPrefab, _cellPosition, Quaternion.identity);
+            _isInteractible = true;
         }
     }
 }
