@@ -2,11 +2,18 @@
 
 namespace Script
 {
-    public class Case : MonoBehaviour{
-        [SerializeField]private StateCase _currentState;
+    public class Cell : MonoBehaviour{
+        public enum StateCell
+        {
+            neutre,
+            hack,
+            valid
+        }
+        [SerializeField]private StateCell _currentState = StateCell.neutre;
         [SerializeField]private bool _isOccuped;
         [SerializeField]private bool _isInteractible;
         [SerializeField]private Player _playerOwner;
+        [SerializeField]private Player _previusPlayerOwner;
         
         private SpriteRenderer _spriteRenderer;
         private Player _playerOwned;
@@ -19,7 +26,6 @@ namespace Script
 
         void Awake()
         {
-            _currentState = new StateCase("neutre");
             _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
@@ -31,12 +37,14 @@ namespace Script
             }
             else
             {
-                _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
-            }
-
-            if (_currentState.Name == "hack")
-            {
-                _spriteRenderer.color = _playerOwner.PlayerColor;
+                if (_currentState == StateCell.hack)
+                {
+                    _spriteRenderer.color = _isOccuped ? Color.green : _playerOwner.PlayerColor;
+                }
+                else
+                {
+                    _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
+                }
             }
         }
 
@@ -45,14 +53,13 @@ namespace Script
         /// </summary>
         public void TryHackCase(Player player)
         {
-            if (!_isOccuped)
+            if (!player.HackedCells.Contains(this) && player != _playerOwned)
             {
-                if (!player.HackedCases.Contains(this) && player != _playerOwned)
-                {
-                    _playerOwner = player;
-                    player.HackedCases.Add(this);
-                    _currentState = new StateCase("hack");
-                }
+                _playerOwner = player;
+                player.HackedCells.Add(this);
+                if (_previusPlayerOwner != _playerOwned) _previusPlayerOwner.HackedCells.Remove(this);
+                _currentState = StateCell.hack;
+                _previusPlayerOwner = player;
             }
         }
         
@@ -61,10 +68,10 @@ namespace Script
         /// </summary>
         public void ValideCase()
         {
-            _playerOwner.Score += 1;
-            _currentState = new StateCase("validé");
+            _playerOwner.IncreasePlayerScore(5);
+            _currentState = StateCell.valid;
             //attend fin animation
-            _currentState = new StateCase("neutre");
+            _currentState = StateCell.neutre;
         }
 
         // logic à voir

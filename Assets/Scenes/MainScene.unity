@@ -119,6 +119,95 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &177745524
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1984919751247441280, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_Name
+      value: Player (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2180653205240474249, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: _spawnY
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2180653205240474249, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: _playerColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2180653205240474249, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: _playerColor.g
+      value: 0.047002554
+      objectReference: {fileID: 0}
+    - target: {fileID: 2180653205240474249, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: _playerColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2757471157609793165, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6172529373332918719, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Gamepad
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -367,6 +456,10 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6172529373332918719, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Keyboard&Mouse
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -378,4 +471,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 330585546}
   - {fileID: 704642609}
+  - {fileID: 177745524}
   - {fileID: 441230261}
