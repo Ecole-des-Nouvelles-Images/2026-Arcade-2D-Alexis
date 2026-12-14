@@ -2,7 +2,7 @@
 using UnityEngine;
 
 [Serializable]
-public struct Trigger<T>
+public class Trigger<T>
 {
     [SerializeField] private float _endTime;
     private const float Duration = 0.1f;
