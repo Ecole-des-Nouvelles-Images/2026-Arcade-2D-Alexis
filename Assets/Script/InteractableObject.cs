@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -12,7 +12,10 @@ namespace Script
         {
             valided,
             interacted,
-            wrong
+            wrong,
+            idle,
+            stoped // à voir pour quand le joueur en cours du QTE ce fait stun par
+                   // un autre joueur -> reset le QTE et expluse l'autre joueur
         }
         // les 4 interaction traduit des input du joueur
         public enum InputInteraction
@@ -22,15 +25,130 @@ namespace Script
             interaction3,
             interaction4,
         }
-        [SerializeField]private List<InputInteraction> QTE;
+        [SerializeField] private List<InputInteraction> QTE;
+        [SerializeField] private Collider2D _triggerZone;
+        [SerializeField] private Canvas _uiCanvas;
+        [SerializeField] private int _QTENumber;
+        [SerializeField] private int _score;
+        private List<Player> _playerInTriggerZone;
         private QTEState _currentInteractionState = QTEState.interacted;
-        private int _currentInteractionStep = 0;
-        [SerializeField]private int _QTENumber;
-        
-        public int QTENumber => _QTENumber;
+        private TextMeshProUGUI _uiText;
+        public QTEState CurrentInteractionState {
+            get => _currentInteractionState;
+        }
 
         private void Awake()
         {
+            _playerInTriggerZone = new List<Player>();
+            _uiText = _uiCanvas.GetComponentInChildren<TextMeshProUGUI>();
+            newRandomizedQTE();
+        }
+
+        private void OnTriggerEnter2D(Collider2D other) {
+            if (other.CompareTag("Player")) {
+                _playerInTriggerZone.Add(other.gameObject.GetComponent<Player>());
+            }
+        }
+
+        private void OnTriggerExit2D(Collider2D other) {
+            if (other.CompareTag("Player")) {
+                _playerInTriggerZone.Remove(other.gameObject.GetComponent<Player>());
+            }
+        }
+
+        void Update() {
+            if (_playerInTriggerZone.Count > 0) {
+                _uiCanvas.enabled = true;
+            }else {
+                _uiCanvas.enabled = false;
+            }
+            
+            // Je garde ça au cas ou mais sur on va s'en servir
+            switch (_currentInteractionState)
+            {
+                case QTEState.valided:
+                    break;
+                case QTEState.interacted:
+                    break;
+                case QTEState.wrong:
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Prend l'input du joueur et tente de réaliser le QTE en parcourant la liste QTE
+        /// - Retourne interacted si on realise juste un input correct
+        /// - Retourne valided si le QTE est terminé
+        /// - Retourne wrong si l'input est mauvé
+        /// </summary>
+        /// <param name="interact">input d'entré du joueur (interaction 1/2/3/4)</param>
+        /// <param name="player">player qui fait le QTE</param>
+        /// <returns>etat du QTE</returns>
+        public QTEState TryInteractQTE(InteractableObject.InputInteraction interact, Player player)
+        {
+            if (QTE[0] == interact)
+            {
+                if (0 == QTE.Count - 1)
+                {
+                    _currentInteractionState = QTEState.valided;
+                    Destroy(gameObject); //tempo
+                    _uiText.text = SetTextUi();
+                    player.IncreasePlayerScore(_score);
+                    return QTEState.valided;
+                }
+                else
+                {
+                    _currentInteractionState = QTEState.interacted;
+                    QTE.RemoveAt(0);
+                    _uiText.text = SetTextUi();
+                    return QTEState.interacted;
+                }
+            }
+            else
+            {
+                newRandomizedQTE();
+                _uiText.text = SetTextUi();
+                return QTEState.wrong;
+            }
+        }
+        
+        /// <summary>
+        /// Update le text à afficher pour le QTE
+        /// </summary>
+        /// <returns>Text à afficher</returns>
+        private string SetTextUi()
+        {
+            string text = "";
+            foreach (var input in QTE)
+            {
+                switch (input)
+                {
+                    case InputInteraction.interaction1:
+                        text += " X";
+                        break;
+                    case  InputInteraction.interaction2:
+                        text += " Y";
+                        break;
+                    case  InputInteraction.interaction3:
+                        text += " B";
+                        break;
+                    case  InputInteraction.interaction4:
+                        text += " A";
+                        break;
+                }
+            }
+            return text;
+        }
+
+        /// <summary>
+        /// Recrer une liste d'input aléatoire pour le QTE
+        /// </summary>
+        public void newRandomizedQTE()
+        {
+            if (QTE.Count != 0)
+            {
+                QTE.Clear();
+            }
             for (int i = 0; i < _QTENumber; i++)
             {
                 int choice = Random.Range(1, 4);
@@ -50,51 +168,7 @@ namespace Script
                         break;
                 }
             }
-        }
-
-        void Update()
-        {
-            switch (_currentInteractionState)
-            {
-                case QTEState.valided:
-                    break;
-                case QTEState.interacted:
-                    break;
-                case QTEState.wrong:
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Prend l'input du joueur et tente de réaliser le QTE en parcourant la liste QTE
-        /// - Retourne interacted si on realise juste un input correct
-        /// - Retourne valided si le QTE est terminé
-        /// - Retourne wrong si l'input est mauvé
-        /// </summary>
-        /// <param name="interact">input d'entré du joueur (interaction 1/2/3/4)</param>
-        /// <returns>etat du QTE</returns>
-        public QTEState TryInteractQTE(InteractableObject.InputInteraction interact)
-        {
-            int step = _currentInteractionStep;
-            if (QTE[step] == interact)
-            {
-                if (step == QTE.Count - 1)
-                {
-                    _currentInteractionState = QTEState.valided;
-                    return QTEState.valided;
-                }
-                else
-                {
-                    _currentInteractionState = QTEState.interacted;
-                    _currentInteractionStep++;
-                    return QTEState.interacted;
-                }
-            }
-            else
-            {
-                _currentInteractionStep = 0;
-                return QTEState.wrong;
-            }
+            _uiText.text = SetTextUi();
         }
     }
 }

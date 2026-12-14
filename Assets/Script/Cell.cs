@@ -93,9 +93,9 @@ namespace Script
             _currentState = StateCell.neutre;
         }
         
-        public InteractableObject.QTEState DoInteract(InteractableObject.InputInteraction interact)
+        public InteractableObject.QTEState DoInteract(InteractableObject.InputInteraction interact, Player player)
         {
-            return _interactableObject.GetComponent<InteractableObject>().TryInteractQTE(interact);
+            return _interactableObject.GetComponent<InteractableObject>().TryInteractQTE(interact, player);
         }
 
         public InteractableObject GetInteractableObject()

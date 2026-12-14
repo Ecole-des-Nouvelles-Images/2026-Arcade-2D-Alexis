@@ -190,18 +190,18 @@ public class PlayerController : MonoBehaviour
 
    public void OnInteractOne()
    {
-      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction1));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction1, _player));
    }
    public void OnInteractTwo()
    {
-      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction2));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction2, _player));
    }
    public void OnInteractThree()
    {
-      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction3));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction3, _player));
    }
    public void OnInteractFour()
    {
-      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction4));
+      if (CanInteract && _currentCell.IsInteractable) SwitchInteractionState(_currentCell.DoInteract(InteractableObject.InputInteraction.interaction4, _player));
    }
 }
