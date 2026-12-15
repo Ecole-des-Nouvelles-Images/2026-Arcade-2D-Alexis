@@ -8,7 +8,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject _casePrefab;
     [SerializeField] private GameObject _interractPrefab;
     [SerializeField] private GameObject _playerGrid;
+    [SerializeField] private GameObject _antennePrefab;
     public static GameObject _interactableObjectPrefab;
+    public static GameObject _antenneObjectPrefab;
     [Header("Grid size")]
     [SerializeField] private int _cellWidth;
     [SerializeField] private int _cellHeight;
@@ -17,6 +19,7 @@ public class GameManager : MonoBehaviour
     public static GameObject[,] Grid => _grid;
 
     public static GameObject InteractableObjectPrefab => _interactableObjectPrefab;
+    public static GameObject AntennePrefab => _antenneObjectPrefab;
     private void Awake() {
         if (Instance != null && Instance != this)
         {
@@ -25,6 +28,7 @@ public class GameManager : MonoBehaviour
         }
 
         _interactableObjectPrefab = _interractPrefab;
+        _antenneObjectPrefab = _antennePrefab;
         Instance = this;
         DontDestroyOnLoad(gameObject);
         

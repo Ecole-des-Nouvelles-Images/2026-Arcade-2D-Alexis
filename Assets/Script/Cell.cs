@@ -27,6 +27,11 @@ namespace Script
             get => _cellPosition;
             set => _cellPosition = value;
         }
+        public StateCell CurrentState
+        {
+            get => _currentState;
+            set => _currentState = value;
+        }
 
         public bool IsOccuped {
             get => _isOccuped; set => _isOccuped = value;
@@ -65,6 +70,11 @@ namespace Script
             {
                 _isInteractible = false;
             }
+
+            if (_currentState == StateCell.valid)
+            {
+                ValideCase();
+            }
         }
 
         /// <summary>
@@ -88,8 +98,7 @@ namespace Script
         public void ValideCase()
         {
             _playerOwner.IncreasePlayerScore(5);
-            _currentState = StateCell.valid;
-            //attend fin animation
+            _playerOwner.HackedCells.Remove(this);
             _currentState = StateCell.neutre;
         }
         
@@ -107,6 +116,13 @@ namespace Script
         public void AddInteractableObject()
         {
             _interactableObject = Instantiate(GameManager.InteractableObjectPrefab, _cellPosition, Quaternion.identity);
+            _isInteractible = true;
+        }
+        
+        [Button(enabledMode: EButtonEnableMode.Playmode)]
+        public void AddAtenneObject()
+        {
+            _interactableObject = Instantiate(GameManager.AntennePrefab, _cellPosition, Quaternion.identity);
             _isInteractible = true;
         }
     }

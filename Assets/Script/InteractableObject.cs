@@ -30,11 +30,18 @@ namespace Script
         [SerializeField] private Canvas _uiCanvas;
         [SerializeField] private int _QTENumber;
         [SerializeField] private int _score;
+        private Player _playerInteracte;
         private List<Player> _playerInTriggerZone;
         private QTEState _currentInteractionState = QTEState.interacted;
         private TextMeshProUGUI _uiText;
-        public QTEState CurrentInteractionState {
+        public QTEState CurrentInteractionState
+        {
             get => _currentInteractionState;
+            set => _currentInteractionState = value;
+        }
+
+        public Player PlayerInteracte {
+            get => _playerInteracte;
         }
 
         private void Awake()
@@ -91,13 +98,13 @@ namespace Script
                 if (0 == QTE.Count - 1)
                 {
                     _currentInteractionState = QTEState.valided;
-                    Destroy(gameObject); //tempo
                     _uiText.text = SetTextUi();
                     player.IncreasePlayerScore(_score);
                     return QTEState.valided;
                 }
                 else
                 {
+                    _playerInteracte = player;
                     _currentInteractionState = QTEState.interacted;
                     QTE.RemoveAt(0);
                     _uiText.text = SetTextUi();
@@ -106,6 +113,7 @@ namespace Script
             }
             else
             {
+                _playerInteracte = player;
                 newRandomizedQTE();
                 _uiText.text = SetTextUi();
                 return QTEState.wrong;
