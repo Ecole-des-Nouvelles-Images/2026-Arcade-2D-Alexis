@@ -128,6 +128,7 @@ MonoBehaviour:
   _spawnY: 0
   _score: 0
   _cellNumber: 0
+  _uiCanvas: {fileID: 2691373819102357769, guid: f7768085d0873f84d9e83e7b69a7dc78, type: 3}
   _playerSpeed: 3
 --- !u!114 &6172529373332918719
 MonoBehaviour:
@@ -155,7 +156,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
+  m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

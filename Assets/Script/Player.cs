@@ -1,6 +1,7 @@
-using System;
+using System.Collections;
 using System.Collections.Generic;
 using Script;
+using TMPro;
 using UnityEngine;
 
 public class Player :  MonoBehaviour
@@ -43,7 +44,7 @@ public class Player :  MonoBehaviour
     /// </summary>
     /// <param name="score">Nombre à ajouter au score</param>
     public void IncreasePlayerScore(int score){
-        _score =+ score;
+        _score += score;
     }
     /// <summary>
     /// Baisse le score du joueur
@@ -52,7 +53,7 @@ public class Player :  MonoBehaviour
     public void DecreasePlayerScore(int score){
         if (_score > score && _score - score >= 0)
         {
-            _score =- score;
+            _score -= score;
         }
     }
 }

@@ -385,6 +385,7 @@ MonoBehaviour:
   _casePrefab: {fileID: 1955164025362985198, guid: 6473d4afda9f94f4e9d04681d7b935e8, type: 3}
   _interractPrefab: {fileID: 1228449155353470061, guid: d83db913213e01f47a92f41e2b5c3247, type: 3}
   _playerGrid: {fileID: 1234051971}
+  _antennePrefab: {fileID: 1228449155353470061, guid: f28ba9120e9015944812e8cfa2df6755, type: 3}
   _cellWidth: 11
   _cellHeight: 7
 --- !u!4 &441230261
@@ -410,14 +411,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 995371016249534686, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -462,13 +455,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 2757471157609793165, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
-      propertyPath: m_Color.a
-      value: 1
+    - target: {fileID: 4477552591921567754, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.07
       objectReference: {fileID: 0}
-    - target: {fileID: 6172529373332918719, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
-      propertyPath: m_DefaultControlScheme
-      value: Keyboard&Mouse
+    - target: {fileID: 4477552591921567754, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

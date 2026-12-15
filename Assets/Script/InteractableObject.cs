@@ -31,6 +31,7 @@ namespace Script
         [SerializeField] private int _QTENumber;
         [SerializeField] private int _score;
         private Player _playerInteracte;
+        private SpriteRenderer _spriteRenderer;
         private List<Player> _playerInTriggerZone;
         private QTEState _currentInteractionState = QTEState.interacted;
         private TextMeshProUGUI _uiText;
@@ -48,6 +49,7 @@ namespace Script
         {
             _playerInTriggerZone = new List<Player>();
             _uiText = _uiCanvas.GetComponentInChildren<TextMeshProUGUI>();
+            _spriteRenderer = GetComponent<SpriteRenderer>();
             newRandomizedQTE();
         }
 
@@ -93,30 +95,40 @@ namespace Script
         /// <returns>etat du QTE</returns>
         public QTEState TryInteractQTE(InteractableObject.InputInteraction interact, Player player)
         {
-            if (QTE[0] == interact)
+            if (QTE.Count != 0)
             {
-                if (0 == QTE.Count - 1)
+                if (QTE[0] == interact)
                 {
-                    _currentInteractionState = QTEState.valided;
-                    _uiText.text = SetTextUi();
-                    player.IncreasePlayerScore(_score);
-                    return QTEState.valided;
+                    if (0 == QTE.Count - 1)
+                    {
+                        _currentInteractionState = QTEState.valided;
+                        _uiText.text = SetTextUi();
+                        _playerInteracte = player;
+                        player.IncreasePlayerScore(_score);
+                        QTE.RemoveAt(0);
+                        _spriteRenderer.color = Color.red;
+                        return QTEState.valided;
+                    }
+                    else
+                    {
+                        _playerInteracte = player;
+                        _currentInteractionState = QTEState.interacted;
+                        QTE.RemoveAt(0);
+                        _uiText.text = SetTextUi();
+                        return QTEState.interacted;
+                    }
                 }
                 else
                 {
                     _playerInteracte = player;
-                    _currentInteractionState = QTEState.interacted;
-                    QTE.RemoveAt(0);
+                    newRandomizedQTE();
                     _uiText.text = SetTextUi();
-                    return QTEState.interacted;
+                    return QTEState.wrong;
                 }
             }
             else
             {
-                _playerInteracte = player;
-                newRandomizedQTE();
-                _uiText.text = SetTextUi();
-                return QTEState.wrong;
+                return QTEState.idle;
             }
         }
         

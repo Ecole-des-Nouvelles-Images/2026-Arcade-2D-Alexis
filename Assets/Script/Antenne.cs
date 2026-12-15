@@ -9,6 +9,7 @@ namespace Script
     {
         private InteractableObject _interactableObject;
         private Player _playerInteracte;
+        private bool _interactionDone;
         void Awake()
         {
             _interactableObject = GetComponent<InteractableObject>();
@@ -18,34 +19,32 @@ namespace Script
             _playerInteracte = _interactableObject.PlayerInteracte;
             if (_interactableObject.CurrentInteractionState == InteractableObject.QTEState.valided)
             {
-                _interactableObject.CurrentInteractionState = InteractableObject.QTEState.idle;
                 ValideAllCells(_playerInteracte);
             }
+            Debug.Log(_interactionDone);
         }
 
         public void ValideAllCells(Player player)
         {
-            Debug.Log(player.HackedCells.Count);
-            if (player.HackedCells.Count >= 1)
-            {
-                foreach (var cell in player.HackedCells)
-                {
-                    Debug.Log(player.HackedCells.Count);
-                    StartCoroutine(valideCell(cell));
-                }
-            }
-            else
+            StartCoroutine(valideCell(player));
+            if (_interactionDone)
             {
                 Destroy(gameObject);
             }
             
         }
 
-        private IEnumerator valideCell(Cell cell)
+        private IEnumerator valideCell(Player player)
         {
-            cell.CurrentState = Cell.StateCell.valid;
-            yield return new WaitForSecondsRealtime(5f);
+            var cells = new List<Cell>(player.HackedCells);
+
+            foreach (var cell in cells)
+            {
+                cell.CurrentState = Cell.StateCell.valid;
+                yield return new WaitForSecondsRealtime(0.06f);
+                Debug.Log(player.HackedCells.Count);
+            }
+            _interactionDone = true;
         }
-        
     }
 }
