@@ -17,21 +17,28 @@ namespace Script
         private void Update()
         {
             _playerInteracte = _interactableObject.PlayerInteracte;
-            if (_interactableObject.CurrentInteractionState == InteractableObject.QTEState.valided)
+            if (_interactableObject.CurrentInteractionState != InteractableObject.QTEState.interacted)
             {
-                ValideAllCells(_playerInteracte);
+                if (_interactableObject.CurrentInteractionState == InteractableObject.QTEState.valided)
+                {
+                    _interactableObject.CurrentInteractionState = InteractableObject.QTEState.finish;
+                    ValideAllCells(_playerInteracte);
+                }
+                else if (_interactableObject.CurrentInteractionState == InteractableObject.QTEState.wrong)
+                {
+                    _playerInteracte.StunPlayer(2f);
+                }
             }
-            Debug.Log(_interactionDone);
+            
+            if (_interactionDone)
+            {
+                Destroy(gameObject);
+            }
         }
 
         public void ValideAllCells(Player player)
         {
             StartCoroutine(valideCell(player));
-            if (_interactionDone)
-            {
-                Destroy(gameObject);
-            }
-            
         }
 
         private IEnumerator valideCell(Player player)
@@ -41,7 +48,7 @@ namespace Script
             foreach (var cell in cells)
             {
                 cell.CurrentState = Cell.StateCell.valid;
-                yield return new WaitForSecondsRealtime(0.06f);
+                yield return new WaitForSecondsRealtime(0.1f);
                 Debug.Log(player.HackedCells.Count);
             }
             _interactionDone = true;

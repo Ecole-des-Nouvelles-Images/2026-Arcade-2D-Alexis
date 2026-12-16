@@ -14,6 +14,7 @@ namespace Script
             interacted,
             wrong,
             idle,
+            finish,
             stoped // à voir pour quand le joueur en cours du QTE ce fait stun par
                    // un autre joueur -> reset le QTE et expluse l'autre joueur
         }
@@ -95,22 +96,23 @@ namespace Script
         /// <returns>etat du QTE</returns>
         public QTEState TryInteractQTE(InteractableObject.InputInteraction interact, Player player)
         {
-            if (QTE.Count != 0)
+            if (QTE.Count != 0 && _currentInteractionState != QTEState.finish)
             {
                 if (QTE[0] == interact)
                 {
                     if (0 == QTE.Count - 1)
                     {
                         _currentInteractionState = QTEState.valided;
-                        _uiText.text = SetTextUi();
                         _playerInteracte = player;
                         player.IncreasePlayerScore(_score);
                         QTE.RemoveAt(0);
+                        _uiText.text = SetTextUi();
                         _spriteRenderer.color = Color.red;
                         return QTEState.valided;
                     }
                     else
                     {
+                        Debug.Log("interacted");
                         _playerInteracte = player;
                         _currentInteractionState = QTEState.interacted;
                         QTE.RemoveAt(0);
@@ -120,7 +122,9 @@ namespace Script
                 }
                 else
                 {
+                    Debug.Log("wrong");
                     _playerInteracte = player;
+                    _currentInteractionState = QTEState.wrong;
                     newRandomizedQTE();
                     _uiText.text = SetTextUi();
                     return QTEState.wrong;

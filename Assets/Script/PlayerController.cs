@@ -10,13 +10,14 @@ public class PlayerController : MonoBehaviour
       Idle,
       Moving,
       Hacking, 
-      OnQTE
+      OnQTE,
    }
    private Player _player;
    private Vector2Int _gridPosition;
    private Vector2 _targetPosition;
    private Cell _targetCell;
    private Cell _currentCell;
+   private Cell _previousCell;
    [SerializeField] private bool _isSpeed;
    [SerializeField] private float _wait;
    
@@ -94,6 +95,7 @@ public class PlayerController : MonoBehaviour
    {
       // On attend la fin du temps de pause entre deux cases.
       if (_nextStepTime > 0.0f) return;
+      if (_player.IsStun) return;
 
       // Calcul de la futur position
       Vector2Int direction = MoveDirection;
@@ -107,8 +109,8 @@ public class PlayerController : MonoBehaviour
 
       // On prend la case actuel du joueur(avant sont déplacement)
       // et on l'attribu a previousCase
-      Cell previousCase = GetCellObj(_gridPosition);
-      previousCase.IsOccuped = false;
+      _previousCell = GetCellObj(_gridPosition);
+      _previousCell.IsOccuped = false;
       nextCase.IsOccuped = true;
 
       // On change la position du joueur et on passe en state moving
@@ -173,13 +175,34 @@ public class PlayerController : MonoBehaviour
       switch (state)
       {
          case InteractableObject.QTEState.valided:
-            _currentState = State.Idle;
+            _currentState = State.Hacking;
             break;
          case InteractableObject.QTEState.interacted:
             _currentState = State.OnQTE;
             break;
          case InteractableObject.QTEState.wrong:
-            _currentState = State.Idle; // futur state "stun"
+            _currentCell.IsOccuped = false;
+            _previousCell.IsOccuped = true;
+            _targetPosition = _previousCell.CellPosition;
+            _targetCell = _previousCell;
+            _gridPosition = new Vector2Int((int)_targetPosition.x, (int)_targetPosition.y);
+            _currentCell = _targetCell;
+            _currentState = State.Moving;
+            break;
+         case InteractableObject.QTEState.idle:
+            _currentState = State.Idle;
+            break;
+         case InteractableObject.QTEState.finish:
+            _currentState = State.Idle;
+            break;
+         case InteractableObject.QTEState.stoped:
+            _currentCell.IsOccuped = false;
+            _previousCell.IsOccuped = true;
+            _targetPosition = _previousCell.CellPosition;
+            _targetCell = _previousCell;
+            _gridPosition = new Vector2Int((int)_targetPosition.x, (int)_targetPosition.y);
+            _currentCell = _targetCell;
+            _currentState = State.Moving;
             break;
       }
    }

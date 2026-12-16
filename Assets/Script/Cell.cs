@@ -99,6 +99,8 @@ namespace Script
         {
             _playerOwner.IncreasePlayerScore(5);
             _playerOwner.HackedCells.Remove(this);
+            _playerOwner = null;
+            _playerOwned = null;
             _currentState = StateCell.neutre;
         }
         
