@@ -14,6 +14,11 @@ namespace Script
         {
             _interactableObject = GetComponent<InteractableObject>();
         }
+
+        void Start()
+        {
+            EditPositionAntenne();
+        }
         private void Update()
         {
             _playerInteracte = _interactableObject.PlayerInteracte;
@@ -32,6 +37,7 @@ namespace Script
             
             if (_interactionDone)
             {
+                MancheManager.AntenneList.Remove(gameObject);
                 Destroy(gameObject);
             }
         }
@@ -39,6 +45,29 @@ namespace Script
         public void ValideAllCells(Player player)
         {
             StartCoroutine(valideCell(player));
+        }
+
+        public void EditPositionAntenne()
+        {
+            var vector2 = _interactableObject.Visuel.transform.position;
+            Debug.Log(_interactableObject.Position.x);
+            if (_interactableObject.Position.x == 0)
+            {
+                vector2.x = vector2.x - 1f;
+                _interactableObject.Visuel.transform.position = vector2;
+            }else if (_interactableObject.Position.x == GameManager.Grid.GetLength(0)-1)
+            {
+                vector2.x = vector2.x + 1f;
+                _interactableObject.Visuel.transform.position = vector2;
+            }else if (_interactableObject.Position.y == 0)
+            {
+                vector2.y = vector2.y - 1f;
+                _interactableObject.Visuel.transform.position = vector2;
+            }else if (_interactableObject.Position.y == GameManager.Grid.GetLength(1)-1)
+            {
+                vector2.y = vector2.y + 1f;
+                _interactableObject.Visuel.transform.position = vector2;
+            }
         }
 
         private IEnumerator valideCell(Player player)

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5759010281512608005}
   - component: {fileID: 1208008530219296673}
   m_Layer: 0
-  m_Name: Case
+  m_Name: Cell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

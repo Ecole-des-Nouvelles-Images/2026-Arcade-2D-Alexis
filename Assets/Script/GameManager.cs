@@ -1,53 +1,55 @@
 using System;
 using Script;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-    [SerializeField] private GameObject _casePrefab;
-    [SerializeField] private GameObject _interractPrefab;
-    [SerializeField] private GameObject _playerGrid;
-    [SerializeField] private GameObject _antennePrefab;
-    public static GameObject _interactableObjectPrefab;
-    public static GameObject _antenneObjectPrefab;
+    [SerializeField] private GameObject _cellPrefab;
+    [SerializeField] private GameObject _cellGrid;
+    [SerializeField] private MancheManager _mancheManager;
     [Header("Grid size")]
     [SerializeField] private int _cellWidth;
     [SerializeField] private int _cellHeight;
-
+    [Header("Player")]
+    [SerializeField] private GameObject _playerPrefab;
+    [SerializeField] private int _playerCount; // SerializeField pour debug
     private static GameObject[,] _grid;
+    private Player _playerHost;
+    
+    public static int _playerCountStatic;
+    public static int PlayerCount
+    {
+        get { return _playerCountStatic; }
+    }
     public static GameObject[,] Grid => _grid;
-
-    public static GameObject InteractableObjectPrefab => _interactableObjectPrefab;
-    public static GameObject AntennePrefab => _antenneObjectPrefab;
+    
     private void Awake() {
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-
-        _interactableObjectPrefab = _interractPrefab;
-        _antenneObjectPrefab = _antennePrefab;
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
-        GameStart();
+        GameAwake();
+        Debug.Log(Grid.GetLength(1) + " - "+ Grid.GetLength(0));
     }
 
-    public void Start()
+    private void Update()
     {
-        //GameStart();
-        //Grid[5, 5].transform.position = new Vector3(10, 10, 0);
-        
+        _playerCountStatic = _playerCount;
     }
 
     /// <summary>
     /// Fonction se lancant en début de manche
     /// </summary>
-    private void GameStart() {
+    private void GameAwake() {
         _grid = new GameObject[_cellWidth, _cellHeight];
         GenerateGrid(_cellWidth, _cellHeight);
+        Instantiate(_mancheManager);
     }
     
     /// <summary>
@@ -59,10 +61,10 @@ public class GameManager : MonoBehaviour
         {
             for (int j = 0; j < height; j++)
             {
-                GameObject cell = Instantiate(_casePrefab, new Vector2(i, j), Quaternion.identity);
+                GameObject cell = Instantiate(_cellPrefab, new Vector2(i, j), Quaternion.identity);
                 cell.GetComponent<Cell>().CellPosition = new Vector2Int(i, j);
                 _grid[i, j] = cell;
-                cell.transform.SetParent(_playerGrid.transform, true);
+                cell.transform.SetParent(_cellGrid.transform, true);
             }
             
         }

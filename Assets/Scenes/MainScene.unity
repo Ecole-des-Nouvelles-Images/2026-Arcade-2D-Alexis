@@ -382,12 +382,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bf7400879ea4ab4f89e097f0f4b5f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _casePrefab: {fileID: 1955164025362985198, guid: 6473d4afda9f94f4e9d04681d7b935e8, type: 3}
-  _interractPrefab: {fileID: 1228449155353470061, guid: d83db913213e01f47a92f41e2b5c3247, type: 3}
-  _playerGrid: {fileID: 1234051971}
-  _antennePrefab: {fileID: 1228449155353470061, guid: f28ba9120e9015944812e8cfa2df6755, type: 3}
+  _cellPrefab: {fileID: 1955164025362985198, guid: 6473d4afda9f94f4e9d04681d7b935e8, type: 3}
+  _cellGrid: {fileID: 1234051971}
+  _mancheManager: {fileID: 4986101150941909163, guid: af398ec1d959f2445bd42ca3c575d158, type: 3}
   _cellWidth: 11
   _cellHeight: 7
+  _playerPrefab: {fileID: 1984919751247441280, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
+  _playerCount: 2
 --- !u!4 &441230261
 Transform:
   m_ObjectHideFlags: 0
@@ -478,7 +479,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1234051972}
   m_Layer: 0
-  m_Name: PlayerGrid
+  m_Name: CellGrid
   m_TagString: playerGrid
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

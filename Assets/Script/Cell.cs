@@ -100,6 +100,7 @@ namespace Script
             _playerOwner.IncreasePlayerScore(5);
             _playerOwner.HackedCells.Remove(this);
             _playerOwner = null;
+            _previusPlayerOwner = null;
             _playerOwned = null;
             _currentState = StateCell.neutre;
         }
@@ -115,17 +116,12 @@ namespace Script
         }
         
         [Button(enabledMode: EButtonEnableMode.Playmode)]
-        public void AddInteractableObject()
-        {
-            _interactableObject = Instantiate(GameManager.InteractableObjectPrefab, _cellPosition, Quaternion.identity);
-            _isInteractible = true;
-        }
-        
-        [Button(enabledMode: EButtonEnableMode.Playmode)]
         public void AddAtenneObject()
         {
-            _interactableObject = Instantiate(GameManager.AntennePrefab, _cellPosition, Quaternion.identity);
+            _interactableObject = Instantiate(MancheManager.AntennePrefab, _cellPosition, Quaternion.identity);
             _isInteractible = true;
+            _interactableObject.GetComponent<InteractableObject>().Position = CellPosition;
+            MancheManager.AntenneList.Add(_interactableObject);
         }
     }
 }

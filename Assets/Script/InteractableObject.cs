@@ -30,7 +30,9 @@ namespace Script
         [SerializeField] private Collider2D _triggerZone;
         [SerializeField] private Canvas _uiCanvas;
         [SerializeField] private int _QTENumber;
+        [SerializeField] private GameObject _visuel;
         [SerializeField] private int _score;
+        private Vector2 _position;
         private Player _playerInteracte;
         private SpriteRenderer _spriteRenderer;
         private List<Player> _playerInTriggerZone;
@@ -41,16 +43,21 @@ namespace Script
             get => _currentInteractionState;
             set => _currentInteractionState = value;
         }
-
+        public Vector2 Position
+        {
+            get => _position;
+            set => _position = value;
+        }
         public Player PlayerInteracte {
             get => _playerInteracte;
         }
+        public GameObject Visuel => _visuel;
 
         private void Awake()
         {
             _playerInTriggerZone = new List<Player>();
             _uiText = _uiCanvas.GetComponentInChildren<TextMeshProUGUI>();
-            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _spriteRenderer = _visuel.GetComponent<SpriteRenderer>();
             newRandomizedQTE();
         }
 
