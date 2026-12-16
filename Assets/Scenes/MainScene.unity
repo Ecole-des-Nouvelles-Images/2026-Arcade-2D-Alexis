@@ -388,7 +388,7 @@ MonoBehaviour:
   _cellWidth: 11
   _cellHeight: 7
   _playerPrefab: {fileID: 1984919751247441280, guid: 78e2cebbfa5bf02489b972eb3df04ae1, type: 3}
-  _playerCount: 2
+  _playerCount: 4
 --- !u!4 &441230261
 Transform:
   m_ObjectHideFlags: 0
