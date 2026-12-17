@@ -3,10 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class Lobby : MonoBehaviour
 {
-    [SerializeField] private GameManager _mancheManager;
     public void PlayGame()
     {
-        _mancheManager.GameAwake();
+        GameManager.Instance.GameAwake();
     }
 
     public void ReturnToMain()
