@@ -29,7 +29,7 @@ public class MainMenu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(_creditFirstButton.gameObject);
     }
 
-    public void ReturnToMain()
+    public void Return()
     {
         PanelOptions.SetActive(false);
         PanelCredits.SetActive(false);
@@ -58,9 +58,9 @@ public class MainMenu : MonoBehaviour
         PanelSon.SetActive(false);
     }
     
-    public void PlayGame()
+    public void Lobby()
     {
-        SceneManager.LoadScene("MainScene");
+        SceneManager.LoadScene("LobbyScene");
     }
 
     public void QuitGame()

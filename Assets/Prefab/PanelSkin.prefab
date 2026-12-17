@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6568040242264585010}
   - component: {fileID: 7989429120481947475}
   m_Layer: 5
-  m_Name: MiniPanelLobby
+  m_Name: PanelSkin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
