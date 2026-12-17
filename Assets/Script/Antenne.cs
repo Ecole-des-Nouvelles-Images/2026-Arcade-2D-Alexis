@@ -55,7 +55,7 @@ namespace Script
             {
                 vector2.x = vector2.x - 1f;
                 _interactableObject.Visuel.transform.position = vector2;
-            }else if (_interactableObject.Position.x == GameManager.Grid.GetLength(0)-1)
+            }else if (_interactableObject.Position.x == MancheManager.Grid.GetLength(0)-1)
             {
                 vector2.x = vector2.x + 1f;
                 _interactableObject.Visuel.transform.position = vector2;
@@ -63,7 +63,7 @@ namespace Script
             {
                 vector2.y = vector2.y - 1f;
                 _interactableObject.Visuel.transform.position = vector2;
-            }else if (_interactableObject.Position.y == GameManager.Grid.GetLength(1)-1)
+            }else if (_interactableObject.Position.y == MancheManager.Grid.GetLength(1)-1)
             {
                 vector2.y = vector2.y + 1f;
                 _interactableObject.Visuel.transform.position = vector2;

@@ -1,8 +1,10 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using Random = UnityEngine.Random;
 
 namespace Script
 {
@@ -13,15 +15,24 @@ namespace Script
         [SerializeField] private float _mancheTime;
         [SerializeField] private float _timeBeforFrenzy;
         [SerializeField] private TextMeshProUGUI _uiMancheTimer;
+        [SerializeField] private GameObject _cellPrefab;
         private static List<GameObject> _bonusList;
         private static List<GameObject> _antenneList;
         public static GameObject _antenneObjectPrefab;
+        
+        [Header("Grid size")]
+        [SerializeField] private int _cellWidth;
+        [SerializeField] private int _cellHeight;
         
         // Liste des spawns possible
         private List<GameObject> _cellSpawnAntenneNorth; 
         private List<GameObject> _cellSpawnAntenneSouth;
         private List<GameObject> _cellSpawnAntenneEast;
         private List<GameObject> _cellSpawnAntenneWest;
+        
+        private static GameObject[,] _grid;
+        
+        public static GameObject[,] Grid => _grid;
         
         public static MancheManager Instance;
         public static GameObject AntennePrefab => _antenneObjectPrefab;
@@ -39,7 +50,14 @@ namespace Script
             _antenneList = new List<GameObject>();
             _bonusList = new List<GameObject>();
             Instance = this;
+            _grid = new GameObject[_cellWidth, _cellHeight];
+            GenerateGrid(_cellWidth, _cellHeight);
             GetAntenneCellsSpawn();
+        }
+
+        void Start()
+        {
+            GameManager.UiLoading.SetActive(false);
         }
 
         private void Update()
@@ -102,13 +120,13 @@ namespace Script
 
         public void GetAntenneCellsSpawn()
         {
-            int GridSizeX = GameManager.Grid.GetLength(0);
-            int GridSizeY = GameManager.Grid.GetLength(1);
+            int GridSizeX = MancheManager.Grid.GetLength(0);
+            int GridSizeY = MancheManager.Grid.GetLength(1);
             _cellSpawnAntenneNorth = new List<GameObject>();
             _cellSpawnAntenneSouth = new List<GameObject>();
             _cellSpawnAntenneEast = new List<GameObject>();
             _cellSpawnAntenneWest = new List<GameObject>();
-            foreach (GameObject cell in GameManager.Grid)
+            foreach (GameObject cell in MancheManager.Grid)
             {
                 Cell cellClone = cell.GetComponent<Cell>();
                 if (cellClone.CellPosition.x == 0)
@@ -143,6 +161,33 @@ namespace Script
                     }
                 }
             }
+        }
+        
+        /// <summary>
+        /// Génère une grille selon le nombre indiqué en paramètre width, height
+        /// </summary>
+        private void GenerateGrid(int width, int height)
+        {
+            GameObject gridCell = new GameObject();
+            for (int i = 0; i < width; i++)
+            {
+                for (int j = 0; j < height; j++)
+                {
+                    GameObject cell = Instantiate(_cellPrefab, new Vector2(i, j), Quaternion.identity);
+                    cell.GetComponent<Cell>().CellPosition = new Vector2Int(i, j);
+                    _grid[i, j] = cell;
+                    cell.transform.SetParent(gridCell.transform, true);
+                }
+            
+            }
+        }
+
+        /// <summary>
+        /// Clear la grille
+        /// </summary>
+        private void DestructGrid()
+        {
+            Array.Clear(_grid, 0, _grid.Length);
         }
 
         public void FrenzyMode()

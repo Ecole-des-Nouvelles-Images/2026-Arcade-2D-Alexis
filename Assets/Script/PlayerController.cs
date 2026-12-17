@@ -25,7 +25,7 @@ public class PlayerController : MonoBehaviour
    private State _currentState = State.Hacking;
 
    public Vector2Int GridPosition => _gridPosition;
-   public Cell CurrentCell => GameManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Cell>();
+   public Cell CurrentCell => MancheManager.Grid[_gridPosition.x, _gridPosition.y].gameObject.GetComponent<Cell>();
 
    // Direction maintenue en priorite, sinon le buffer du dernier input.
    private Vector2Int MoveDirection =>
@@ -33,8 +33,8 @@ public class PlayerController : MonoBehaviour
          ? _inputController.HeldDirection // alors ça veut dire qu'il est déjà en mouvement (Direction maintenue)
          : _inputController.MoveTrigger.Value; // sinon ça veut dire qu'il peut prendre un nouvelle input
    
-   private int GridWidth => GameManager.Grid.GetLength(0);
-   private int GridHeight => GameManager.Grid.GetLength(1);
+   private int GridWidth => MancheManager.Grid.GetLength(0);
+   private int GridHeight => MancheManager.Grid.GetLength(1);
 
    private void Awake()
    {
@@ -157,12 +157,12 @@ public class PlayerController : MonoBehaviour
 
    private Cell GetCellObj(Vector2Int cell)
    {
-      return GameManager.Grid[cell.x, cell.y].gameObject.GetComponent<Cell>();
+      return MancheManager.Grid[cell.x, cell.y].gameObject.GetComponent<Cell>();
    }
 
    private Vector2 GetCellPosition(Vector2Int cell)
    {
-      return GameManager.Grid[cell.x, cell.y].transform.position;
+      return MancheManager.Grid[cell.x, cell.y].transform.position;
    }
 
    /// <summary>
