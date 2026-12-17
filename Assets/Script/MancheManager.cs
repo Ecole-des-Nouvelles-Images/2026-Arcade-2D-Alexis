@@ -78,6 +78,18 @@ namespace Script
         void Start()
         {
             GameManager.UiLoading.SetActive(false);
+            
+            List<Vector2> spawns = _SpawnTwoPlayer;
+            if (GameManager.PlayerList.Count == 3) spawns = _SpawnThreePlayer;
+            if (GameManager.PlayerList.Count == 4) spawns = _SpawnFourPlayer;
+
+            for (int i = 0; i < GameManager.PlayerList.Count; i++)
+            {
+                GameObject player = GameManager.PlayerList[i];
+                player.GetComponent<Player>().SpawnX = (int)spawns[i].x;
+                player.GetComponent<Player>().SpawnY = (int)spawns[i].y;
+                player.GetComponent<PlayerController>().enabled = true;
+            }
         }
 
         private void Update()

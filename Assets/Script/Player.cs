@@ -39,9 +39,30 @@ public class Player :  MonoBehaviour
         set => _isSpeed = value;
     }
 
-    public Color PlayerColor => _playerColor;
-    public int SpawnX => _spawnX;
-    public int SpawnY => _spawnY;
+    public Color PlayerColor
+    {
+        get => _playerColor;
+        set => _playerColor = value;
+    }
+    public int SpawnX
+    {
+        get => _spawnX;
+        set => _spawnX = value;
+    }
+    public int SpawnY
+    {
+        get => _spawnY;
+        set => _spawnY = value;
+    }
+    public bool IsReady
+    {
+        get => _isReady;
+        set => _isReady = value;
+    }
+    public Sprite Skin
+    {
+        set => _spriteRenderer.sprite = value;
+    }
 
     private void Awake()
     {

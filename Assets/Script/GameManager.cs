@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        _playerCount = _playerList.Count;
         _playerCountStatic = _playerCount;
     }
 
