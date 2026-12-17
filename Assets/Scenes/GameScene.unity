@@ -438,6 +438,10 @@ PrefabInstance:
       propertyPath: _cellPrefab
       value: 
       objectReference: {fileID: 1955164025362985198, guid: 6473d4afda9f94f4e9d04681d7b935e8, type: 3}
+    - target: {fileID: 4986101150941909163, guid: af398ec1d959f2445bd42ca3c575d158, type: 3}
+      propertyPath: _mancheTime
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 6917900761281888885, guid: af398ec1d959f2445bd42ca3c575d158, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.45803

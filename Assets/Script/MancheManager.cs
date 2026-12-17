@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using Object = System.Object;
 using Random = UnityEngine.Random;
 
 namespace Script
@@ -19,6 +20,25 @@ namespace Script
         private static List<GameObject> _bonusList;
         private static List<GameObject> _antenneList;
         public static GameObject _antenneObjectPrefab;
+
+        private List<Vector2> _SpawnTwoPlayer = new()
+        {
+            new Vector2(0, 3),
+            new Vector2(10, 3)
+        };
+        private List<Vector2> _SpawnThreePlayer = new()
+        {
+            new Vector2(0, 3),
+            new Vector2(10, 3),
+            new Vector2(5, 0)
+        };
+        private List<Vector2> _SpawnFourPlayer= new()
+        {
+            new Vector2(0, 0),
+            new Vector2(0, 6),
+            new Vector2(10, 0),
+            new Vector2(10, 6)
+        };
         
         [Header("Grid size")]
         [SerializeField] private int _cellWidth;
@@ -193,9 +213,9 @@ namespace Script
         public void FrenzyMode()
         {
             _uiMancheTimer.faceColor = Color.red;
-            foreach (Player player in GameManager.PlayerList)
+            foreach (GameObject player in GameManager.PlayerList)
             {
-                player.IsSpeed = true;
+                player.GetComponent<Player>().IsSpeed = true;
             }
         }
 

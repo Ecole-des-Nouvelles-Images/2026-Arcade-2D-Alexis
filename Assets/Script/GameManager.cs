@@ -12,12 +12,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject _uiLoading;
     [Header("Player")]
     [SerializeField] private GameObject _playerPrefab;
-    [SerializeField] private List<Player> _playerList;
+    [SerializeField] private List<GameObject> _playerList;
     [SerializeField] private int _playerCount; // SerializeField pour debug
     private Player _playerHost;
     
     public static GameObject _uiStaticLoading;
-    public static List<Player> _playerListStatic;
+    public static List<GameObject> _playerListStatic;
     public static int _playerCountStatic;
     public static int PlayerCount
     {
@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
     }
     public static GameObject UiLoading => _uiStaticLoading;
 
-    public static List<Player> PlayerList
+    public static List<GameObject> PlayerList
     {
         get { return _playerListStatic; }
     }
