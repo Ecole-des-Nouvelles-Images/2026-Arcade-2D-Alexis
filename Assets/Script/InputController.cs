@@ -5,8 +5,6 @@ public class InputController : MonoBehaviour {
 
     public Trigger<Vector2Int> MoveTrigger;
 
-    [SerializeField] private float _deadzone = 0.3f;
-
     // Direction actuellement maintenue (clavier/manette). Vaut zero quand tout est relache.
     public Vector2Int HeldDirection { get; private set; }
 

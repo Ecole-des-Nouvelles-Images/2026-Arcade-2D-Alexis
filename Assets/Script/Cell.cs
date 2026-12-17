@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using NaughtyAttributes;
+using UnityEngine;
 
 namespace Script
 {
@@ -14,13 +15,31 @@ namespace Script
         [SerializeField]private bool _isInteractible;
         [SerializeField]private Player _playerOwner;
         [SerializeField]private Player _previusPlayerOwner;
+        [SerializeField]private GameObject _interactableObject;
+        [SerializeField]private Vector2 _cellPosition;
         
         private SpriteRenderer _spriteRenderer;
         private Player _playerOwned;
         
         public SpriteRenderer SpriteRenderer => _spriteRenderer;
+        public Vector2 CellPosition
+        {
+            get => _cellPosition;
+            set => _cellPosition = value;
+        }
+        public StateCell CurrentState
+        {
+            get => _currentState;
+            set => _currentState = value;
+        }
+
         public bool IsOccuped {
             get => _isOccuped; set => _isOccuped = value;
+        }
+
+        public bool IsInteractable
+        {
+            get => _isInteractible;
         }
 
 
@@ -33,7 +52,7 @@ namespace Script
         {
             if (_isInteractible)
             {
-                _spriteRenderer.color = _isOccuped ? Color.green : Color.red;
+                _spriteRenderer.color = _isOccuped ? Color.green : Color.aquamarine;
             }
             else
             {
@@ -45,6 +64,16 @@ namespace Script
                 {
                     _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
                 }
+            }
+
+            if (_interactableObject == null)
+            {
+                _isInteractible = false;
+            }
+
+            if (_currentState == StateCell.valid)
+            {
+                ValideCase();
             }
         }
 
@@ -69,16 +98,30 @@ namespace Script
         public void ValideCase()
         {
             _playerOwner.IncreasePlayerScore(5);
-            _currentState = StateCell.valid;
-            //attend fin animation
+            _playerOwner.HackedCells.Remove(this);
+            _playerOwner = null;
+            _previusPlayerOwner = null;
+            _playerOwned = null;
             _currentState = StateCell.neutre;
         }
-
-        // logic à voir
-        public void OnInteract()
+        
+        public InteractableObject.QTEState DoInteract(InteractableObject.InputInteraction interact, Player player)
         {
-            // recup le gameobject à interagir
-            // déclenche le QTE
+            return _interactableObject.GetComponent<InteractableObject>().TryInteractQTE(interact, player);
+        }
+
+        public InteractableObject GetInteractableObject()
+        {
+            return _interactableObject.GetComponent<InteractableObject>();
+        }
+        
+        [Button(enabledMode: EButtonEnableMode.Playmode)]
+        public void AddAtenneObject()
+        {
+            _interactableObject = Instantiate(MancheManager.AntennePrefab, _cellPosition, Quaternion.identity);
+            _isInteractible = true;
+            _interactableObject.GetComponent<InteractableObject>().Position = CellPosition;
+            MancheManager.AntenneList.Add(_interactableObject);
         }
     }
 }
