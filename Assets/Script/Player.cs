@@ -13,6 +13,7 @@ public class Player :  MonoBehaviour
     [SerializeField] int _cellNumber;
     [SerializeField] private bool _isStun;
     private SpriteRenderer _spriteRenderer;
+    private bool _isSpeed;
     private bool _isReady;
     private Vector2 _targetPosition;
     private List<Cell> _hackedCells;
@@ -31,6 +32,13 @@ public class Player :  MonoBehaviour
     } public int Score {
         get => _score;
     }
+
+    public bool IsSpeed
+    {
+        get => _isSpeed;
+        set => _isSpeed = value;
+    }
+
     public Color PlayerColor => _playerColor;
     public int SpawnX => _spawnX;
     public int SpawnY => _spawnY;

@@ -18,7 +18,6 @@ public class PlayerController : MonoBehaviour
    private Cell _targetCell;
    private Cell _currentCell;
    private Cell _previousCell;
-   [SerializeField] private bool _isSpeed;
    [SerializeField] private float _wait;
    
    private float _nextStepTime;
@@ -59,7 +58,7 @@ public class PlayerController : MonoBehaviour
    {
       _nextStepTime -= Time.fixedDeltaTime;
 
-      if (_isSpeed)
+      if (_player.IsSpeed)
       {
          _player.PlayerSpeed = 5;
          _wait = 0.25f;

@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using Script;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
+using UnityEngine.Rendering;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,19 +10,29 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject _cellPrefab;
     [SerializeField] private GameObject _cellGrid;
     [SerializeField] private MancheManager _mancheManager;
+    [SerializeField] private GameObject _uiLoading;
     [Header("Grid size")]
     [SerializeField] private int _cellWidth;
     [SerializeField] private int _cellHeight;
     [Header("Player")]
     [SerializeField] private GameObject _playerPrefab;
+    [SerializeField] private List<Player> _playerList;
     [SerializeField] private int _playerCount; // SerializeField pour debug
     private static GameObject[,] _grid;
     private Player _playerHost;
     
+    public static GameObject _uiStaticLoading;
+    public static List<Player> _playerListStatic;
     public static int _playerCountStatic;
     public static int PlayerCount
     {
         get { return _playerCountStatic; }
+    }
+    public static GameObject UiLoading => _uiStaticLoading;
+
+    public static List<Player> PlayerList
+    {
+        get { return _playerListStatic; }
     }
     public static GameObject[,] Grid => _grid;
     
@@ -32,6 +43,9 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        _uiStaticLoading = _uiLoading;
+        _playerListStatic = _playerList;
+        DontDestroyOnLoad(_uiStaticLoading);
         DontDestroyOnLoad(gameObject);
         
         GameAwake();
@@ -47,11 +61,17 @@ public class GameManager : MonoBehaviour
     /// Fonction se lancant en début de manche
     /// </summary>
     private void GameAwake() {
+        _uiStaticLoading.SetActive(true);
         _grid = new GameObject[_cellWidth, _cellHeight];
         GenerateGrid(_cellWidth, _cellHeight);
         Instantiate(_mancheManager);
     }
-    
+
+    private void Start()
+    {
+        
+    }
+
     /// <summary>
     /// Génère une grille selon le nombre indiqué en paramètre width, height
     /// </summary>

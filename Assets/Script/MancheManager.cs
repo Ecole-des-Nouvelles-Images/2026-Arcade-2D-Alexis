@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using DG.Tweening;
 
 namespace Script
 {
@@ -7,6 +10,9 @@ namespace Script
     {
         [SerializeField] private GameObject _antennePrefab;
         [SerializeField] private GameObject _bonusPrefab;
+        [SerializeField] private float _mancheTime;
+        [SerializeField] private float _timeBeforFrenzy;
+        [SerializeField] private TextMeshProUGUI _uiMancheTimer;
         private static List<GameObject> _bonusList;
         private static List<GameObject> _antenneList;
         public static GameObject _antenneObjectPrefab;
@@ -38,6 +44,24 @@ namespace Script
 
         private void Update()
         {
+            _mancheTime -= Time.deltaTime;
+            int minutes = Mathf.FloorToInt(_mancheTime / 60);
+            int seconds = Mathf.FloorToInt(_mancheTime % 60);
+            if (_mancheTime > 0)
+            {
+                _uiMancheTimer.text = string.Format("{00:00}:{01:00}", minutes, seconds);
+            }
+            else
+            {
+                _uiMancheTimer.text = string.Format("{00:00}:{01:00}", 0, 0);
+                EndManche();
+            }
+
+            if (_mancheTime < _timeBeforFrenzy)
+            {
+                FrenzyMode();
+            }
+            
             if (_antenneList.Count < GameManager.PlayerCount)
             {
                 SpawnAntenne();
@@ -66,6 +90,7 @@ namespace Script
             }
             
             Cell cell = spawnListe[Random.Range(0, spawnListe.Count)].GetComponent<Cell>();
+            if(cell.IsInteractable) return;
             cell.AddAtenneObject();
         }
 
@@ -118,6 +143,22 @@ namespace Script
                     }
                 }
             }
+        }
+
+        public void FrenzyMode()
+        {
+            _uiMancheTimer.faceColor = Color.red;
+            foreach (Player player in GameManager.PlayerList)
+            {
+                player.IsSpeed = true;
+            }
+        }
+
+        private void EndManche()
+        {
+            Camera cam = Camera.main;
+            
+            GameManager.UiLoading.SetActive(true);
         }
         
     }
