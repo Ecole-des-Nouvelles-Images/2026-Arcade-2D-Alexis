@@ -70,7 +70,7 @@ public class Lobby : MonoBehaviour
                 player.IsReady = false;
             }
 
-            if (input.actions["InteractFour"].WasPressedThisFrame() && Time.time > _joinTime[i] + 0.2f)
+            if (input.actions["Ready"].WasPressedThisFrame() && Time.time > _joinTime[i] + 0.2f)
             {
                 player.IsReady = true;
             }
