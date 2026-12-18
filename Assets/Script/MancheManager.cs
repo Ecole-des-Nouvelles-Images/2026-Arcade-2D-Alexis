@@ -234,7 +234,10 @@ namespace Script
         private void EndManche()
         {
             Camera cam = Camera.main;
-            
+            foreach (GameObject player in GameManager.PlayerList)
+            {
+                player.GetComponent<PlayerController>().enabled = true;
+            }
             GameManager.UiLoading.SetActive(true);
         }
         

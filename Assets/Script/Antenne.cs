@@ -44,6 +44,14 @@ namespace Script
 
         public void ValideAllCells(Player player)
         {
+            List<Cell> cellBackEnd = new List<Cell>(player.HackedCells);
+            List<Cell> cellFrontEnd = new List<Cell>(player.HackedCells);
+
+            foreach (var cell in cellBackEnd)
+            {
+                cell.CurrentState = Cell.StateCell.valid;
+            }
+            StartCoroutine(valideCellVisu(cellFrontEnd));
             StartCoroutine(valideCell(player));
         }
 
@@ -70,7 +78,7 @@ namespace Script
             }
         }
 
-        private IEnumerator valideCell(Player player)
+        private IEnumerator CellScore(Player player)
         {
             var cells = new List<Cell>(player.HackedCells);
 
@@ -78,7 +86,16 @@ namespace Script
             {
                 cell.CurrentState = Cell.StateCell.valid;
                 yield return new WaitForSecondsRealtime(0.1f);
-                Debug.Log(player.HackedCells.Count);
+            }
+            _interactionDone = true;
+        }
+        private IEnumerator valideCellVisu(List<Cell> cells)
+        {
+            foreach (var cell in cells)
+            {
+                cell.ValideCase();
+                _playerOwner.IncreasePlayerScore(5);
+                yield return new WaitForSecondsRealtime(0.1f);
             }
             _interactionDone = true;
         }

@@ -52,17 +52,17 @@ namespace Script
         {
             if (_isInteractible)
             {
-                _spriteRenderer.color = _isOccuped ? Color.green : Color.aquamarine;
+                _spriteRenderer.color = Color.aquamarine;
             }
             else
             {
                 if (_currentState == StateCell.hack)
                 {
-                    _spriteRenderer.color = _isOccuped ? Color.green : _playerOwner.PlayerColor;
+                    _spriteRenderer.color = _playerOwner.PlayerColor;
                 }
                 else
                 {
-                    _spriteRenderer.color = _isOccuped ? Color.green : Color.white;
+                    _spriteRenderer.color = Color.white;
                 }
             }
 
@@ -97,12 +97,15 @@ namespace Script
         /// </summary>
         public void ValideCase()
         {
-            _playerOwner.IncreasePlayerScore(5);
+            
+            _currentState = StateCell.neutre;
+        }
+        public void ValideCaseBackEnd()
+        {
             _playerOwner.HackedCells.Remove(this);
             _playerOwner = null;
             _previusPlayerOwner = null;
             _playerOwned = null;
-            _currentState = StateCell.neutre;
         }
         
         public InteractableObject.QTEState DoInteract(InteractableObject.InputInteraction interact, Player player)
